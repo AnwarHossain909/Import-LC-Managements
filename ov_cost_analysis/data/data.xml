@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data noupdate="1">
+        <record id="seq_lc_letter_sequence" model="ir.sequence">
+            <field name="name">LC Letter Management</field>
+            <field name="code">lc.letter.management</field>
+            <field name="prefix">LETTER</field>
+            <field name="padding">3</field>
+        </record>
+
+
+         <record model="ir.sequence" id="sales_scrap_code_sequence">
+            <field name="name">Import LC</field>
+            <field name="code">cost.analysis</field>
+            <field name="implementation">standard</field>
+            <field name="active">TRUE</field>
+            <field name="prefix">LC-</field>
+            <field name="suffix"></field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="number_next_actual">0</field>
+        </record>
+    </data>
+
+</odoo>

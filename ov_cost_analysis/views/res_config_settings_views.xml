@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="res_config_settings_view_form" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit.cost.analysis</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="base.res_config_settings_view_form" />
+            <field name="arch" type="xml">
+                <div position="inside">
+                    <div class="app_settings_block" data-string="Cost Analysis"
+                        string="Cost Analysis" data-key="ov_cost_analysis">
+                        <h2>Cost Analysis</h2>
+                        <div class="row mt16 o_settings_container">
+
+                            <!-- Advance Account Section -->
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="advance_account_id" string="Advance Account" />
+                                    <field name="advance_account_id" />
+                                </div>
+
+                            </div>
+
+                            <!-- Loan Income Adjust Account -->
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="loan_income_adjust_account_id"
+                                    string="Account for Loan Income" />
+                                    <field name="loan_income_adjust_account_id" />
+                                </div>
+                            </div>
+
+                            <!-- Loan Expense Adjust Account -->
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="loan_expense_adjust_account_id"
+                                    string="Loan Expense Adjust Account" />
+                                    <field name="loan_expense_adjust_account_id" />
+                                </div>
+                            </div>
+
+                            <!-- Loan Payable Account -->
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="loan_payable_account_id" string="Payable Account" />
+                                    <field name="loan_payable_account_id" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LC Journal Section -->
+                    <div class="app_settings_block" data-string="LC Journal" string="LC Journal"
+                        data-key="ov_lc_journal">
+                        <h2>LC Journal</h2>
+                        <div class="row mt16 o_settings_container">
+
+                            <!-- Expense Account -->
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                    
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="cost_account_id" string="Expense Account" />
+                                    <field name="cost_account_id" />
+                                </div>
+                            </div>
+
+                            <!-- Loan Account -->
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                    
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="loan_account_id" string="Loan Account" />
+                                    <field name="loan_account_id" />
+                                </div>
+                            </div>
+
+                            <!-- Cost Journal -->
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                    
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="cost_journal_id" string="LC Journal" />
+                                    <field name="cost_journal_id" />
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </field>
+        </record>
+
+        <record id="action_ov_cost_analysis_config" model="ir.actions.act_window">
+            <field name="name">Settings</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.config.settings</field>
+            <field name="view_mode">form</field>
+            <field name="target">current</field>
+            <field name="context">{'module': 'ov_cost_analysis'}</field>
+        </record>
+
+        <record id="view_move_form" model="ir.ui.view">
+            <field name="name">account.move.form.inherit</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='invoice_line_ids']/list//field[@name='display_type']"
+                    position="before">
+                    <field name="exclude_from_invoice_tab" column_invisible="1" />
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

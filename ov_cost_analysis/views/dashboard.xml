@@ -1,0 +1,29 @@
+<odoo>
+    <!-- <data>
+        <record id="ov_cost_analysis_action" model="ir.actions.client">
+            <field name="name">Dashboard</field>
+            <field name="tag">ov_cost_analysis</field>
+        </record>
+
+
+        <menuitem id="menu_import_lc_dashboard"
+                  name="Dashboard"
+                  action="ov_cost_analysis_action"
+                  parent="ov_cost_analysis.menu_ov_cost_analysis"
+                  sequence="0"/>
+    </data> -->
+
+    <template id="asset_import_lc_dashboard" name="Dashboard Asset" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/ov_cost_analysis/static/src/js/dashboard.js"/>
+        </xpath>
+    </template>
+
+       <template id="assets_frontend" name="Cost Analysis" inherit_id="web.assets_frontend">
+            <xpath expr="." position="inside">
+                <link rel="stylesheet" href="/ov_cost_analysis/static/src/css/import_lc_cost.css"/>
+
+            </xpath>
+        </template>
+     
+</odoo>

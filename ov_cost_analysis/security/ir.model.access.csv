@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cost_analysis,cost.analysis,model_cost_analysis,base.group_user,1,1,1,1
+access_product_list,product.list,model_product_list,base.group_user,1,1,1,1
+access_external_expenses,external.expenses,model_external_expenses,base.group_user,1,1,1,1
+access_lc_expense_area,lc.expense.area,model_lc_expense_area,base.group_user,1,1,1,1
+access_calculate_unit_price,calculate.unit.price,model_calculate_unit_price,base.group_user,1,1,1,1
+access_product_list_transient,product.list.transient,model_product_list_transient,base.group_user,1,1,1,1
+access_bank_loan,bank.loan,model_bank_loan,base.group_user,1,1,1,1
+access_bank_loan_wizard,bank.loan.wizard,model_bank_loan_wizard,base.group_user,1,1,1,1
+access_external_expenses_payment_wizard,external_expenses_payment_wizard,model_external_expenses_payment_wizard,base.group_user,1,1,1,1
+access_lc_letter_management,lc_letter_management,model_lc_letter_management,base.group_user,1,1,1,1
+access_lc_template,lc_template,model_lc_template,base.group_user,1,1,1,1
+access_lc_pi_number,lc_pi_number,model_lc_pi_number,base.group_user,1,1,1,1
+access_document_history,document.history,model_document_history,base.group_user,1,1,1,1

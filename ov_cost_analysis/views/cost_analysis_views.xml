@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ov_cost_analysis_list" model="ir.ui.view">
+        <field name="name">cost.analysis.list</field>
+        <field name="model">cost.analysis</field>
+        <field name="arch" type="xml">
+            <list string="Cost Analysis">
+                <field name="name" />
+                <field name="lc_number" />
+                <field name="partner_id" />
+                <field name="ac_name" />
+                <field name="status" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ov_cost_analysis_form" model="ir.ui.view">
+        <field name="name">cost.analysis.form</field>
+        <field name="model">cost.analysis</field>
+        <field name="arch" type="xml">
+            <form string="Cost Analysis">
+                <header>
+                    <button class="btn-primary" name="post_all_expenses_button"
+                        string="Post All Expenses" type="object" />
+                    <button class="btn-primary"
+                        invisible="is_advance_paid == False or status in ['posted', 'po']"
+                        name="validate_lc_costing" string="Validate LC Costing" type="object" />
+                    <button class="btn-primary"
+                        groups="ov_cost_analysis.access_category_lc_po_request"
+                        invisible="status in ['po', 'bill', 'draft']" name="create_po_button"
+                        string="Create PO" type="object" />
+                    <button class="btn-primary" groups="ov_cost_analysis.access_category_lc_bill"
+                        invisible="status in ['po', 'bill', 'draft']" name="generate_bill"
+                        string="Create Bill" type="object" />
+                    <button class="btn-primary" invisible="status in ['draft']"
+                        name="calculate_unit_price_button" string="Calculate Unit Price"
+                        type="object" />
+                    <button class="btn-primary"
+                        invisible="is_advance_paid == True or status != 'draft'"
+                        name="open_advance_wizard" string="Confirm Advance" type="object" />
+                    <button class="btn-secondary" name="action_add_document_line"
+                        string="Add Document Line" type="object" />
+                    <button class="btn-secondary" name="action_import_documents"
+                        string="Import Documents" type="object" />
+                    <field name="status" widget="statusbar" />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-list" name="action_view_journal"
+                            type="object">
+                            <span>Journals</span>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-list" invisible="status != 'po'"
+                            name="action_view_purchase_order" type="object">
+                            <span>PO</span>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-pencil-square-o"
+                            invisible="status != 'bill'" name="action_view_bill" type="object">
+                            <span>Bills</span>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-files-o"
+                            name="action_view_document_history" type="object">
+                            <field name="document_count" widget="statinfo" string="Documents" />
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" />
+                        </h1>
+                    </div>
+
+                    <!-- Notebook Start -->
+                    <notebook>
+                        <!-- Page 1: Basic Information - Image Design -->
+                        <page string="Basic Information" id="page_basic_info">
+                            <group string="New">
+                                <field name="partner_id" string="Partner"
+                                    readonly="status != 'draft'" />
+                                <field name="lc_number" string="Letter of Credit Number"
+                                    readonly="status != 'draft'" />
+                                <field name="lc_value" string="Letter of Credit Value"
+                                    readonly="status != 'draft'" />
+                                <field name="exchange_rate" string="Exchange Rate"
+                                    readonly="status != 'draft'" />
+                                <field name="lc_value_converted"
+                                    string="Converted Letter of Credit Value"
+                                    readonly="status != 'draft'" />
+                            </group>
+
+                            <group string="Members">
+                                <field name="currency_id" string="Currency"
+                                    readonly="status != 'draft'" />
+                                <field name="initial_date" string="Initial Date"
+                                    readonly="status != 'draft'" />
+                                <field name="validation_date" string="Validation Date"
+                                    readonly="status != 'draft'" />
+                                <field name="margin_rate" string="Margin Rate"
+                                    readonly="status != 'draft'" widget="percentage" />
+                                <field name="margin_amount" string="Margin Amount"
+                                    readonly="status != 'draft'" />
+                            </group>
+
+                            <group string="Branch Information">
+                                <field name="branch_name" string="Branch Name"
+                                    readonly="status != 'draft'" />
+                                <field name="ac_name" string="A/C Name" readonly="status != 'draft'" />
+                                <field name="ac_no" string="A/C No" readonly="status != 'draft'" />
+                            </group>
+
+                            <group string="Bank Information">
+                                <field name="bank_partner_id" string="Bank Partner"
+                                    readonly="status != 'draft'" />
+                                <field name="other_lc_expense"
+                                    string="Other Letter of Credit Expense"
+                                    readonly="status != 'draft'" />
+                                <field name="advance_amount" string="Advance Amount"
+                                    readonly="status != 'draft'" />
+                            </group>
+                        </page>
+
+                        <!-- Page 2: Product List -->
+                        <page string="Product List" id="page_products">
+                            <field name="product_list_ids" nolabel="1" readonly="status != 'draft'">
+                                <list editable="bottom" string="Add a line">
+                                    <field name="product_id" string="Product" required="1" />
+                                    <field name="uom" string="UOM" />
+                                    <field name="quantity" string="Quantity" />
+                                    <field name="unit_price" string="Unit Price" />
+                                    <field name="price_global" string="Price Global" />
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="total_price_global" string="Total Price Global" />
+                            </group>
+                        </page>
+
+                        <!-- Page 3: Financial Details -->
+                        <page string="Financial Details" id="page_financial">
+                            <group>
+                                <group>
+                                    <field name="currency_id" readonly="status != 'draft'" />
+                                    <field name="initial_date" readonly="status != 'draft'" />
+                                    <field name="validation_date" readonly="status != 'draft'" />
+                                    <field name="margin_rate" readonly="status != 'draft'"
+                                        widget="percentage" />
+                                </group>
+                                <group>
+                                    <field name="margin_amount" readonly="status != 'draft'" />
+                                    <field name="other_lc_expense" readonly="status != 'draft'" />
+                                    <field name="advance_amount" readonly="status != 'draft'" />
+                                    <field invisible="1" name="is_loan_created" />
+                                    <field invisible="1" name="is_local_payment_done" />
+                                    <field invisible="1" name="is_advance_paid" />
+                                    <field invisible="1" name="all_valivatde_created" />
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- Page 4: Document Tracking -->
+                        <page string="Document Tracking" id="page_document_tracking">
+                            <group>
+                                <group>
+                                    <field name="backed_document_model_name" />
+                                    <field name="related_document_id" />
+                                </group>
+                                <group>
+                                    <field name="related_partner" />
+                                    <field name="my_company" />
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- Page 5: Bank Payments -->
+                        <page string="Bank Payments" id="page_bank_payments">
+                            <field name="bank_loan_ids" nolabel="1" readonly="status != 'draft'">
+                                <list create="false" edit="false">
+                                    <field name="loan_amount" />
+                                    <field name="paid_amount" />
+                                    <field name="due_amount" />
+                                    <button class="btn-primary" invisible="due_amount &lt;= 0"
+                                        name="action_register_payment" string="Make Payment"
+                                        type="object" />
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- Page 6: External Expenses -->
+                        <page string="External Expenses" id="page_expenses">
+                            <field name="expense_area_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="expense_area_id" />
+                                    <field name="details" />
+                                    <field name="amount" />
+                                    <field name="status" />
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="total_expense" />
+                            </group>
+                        </page>
+
+                        <!-- Page 7: Document History -->
+                        <page string="Document History" id="page_document_history">
+                            <field name="document_history_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="date" />
+                                    <field name="subject" />
+                                    <field name="author" />
+                                    <field name="related_document_model" />
+                                    <field name="related_document_id" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <!-- Notebook End -->
+
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_document_history_form" model="ir.ui.view">
+        <field name="name">document.history.form</field>
+        <field name="model">document.history</field>
+        <field name="arch" type="xml">
+            <form string="Document History">
+                <group>
+                    <group>
+                        <field name="date" />
+                        <field name="subject" />
+                        <field name="author" />
+                    </group>
+                    <group>
+                        <field name="related_document_model" />
+                        <field name="related_document_id" />
+                        <field name="cost_analysis_id" readonly="1" />
+                    </group>
+                </group>
+                <footer>
+                    <button name="save" string="Save" type="object" class="btn-primary" />
+                    <button string="Cancel" class="btn-secondary" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_document_history_list" model="ir.ui.view">
+        <field name="name">document.history.list</field>
+        <field name="model">document.history</field>
+        <field name="arch" type="xml">
+            <list string="Document History">
+                <field name="date" />
+                <field name="subject" />
+                <field name="author" />
+                <field name="related_document_model" />
+                <field name="related_document_id" />
+            </list>
+        </field>
+    </record>
+
+    <record id="action_ov_cost_analysis_list" model="ir.actions.act_window">
+        <field name="name">Import LC</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">cost.analysis</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_document_history" model="ir.actions.act_window">
+        <field name="name">Document History</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">document.history</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_update_bank_loan_info" model="ir.actions.server">
+        <field name="name">Action Update Bank Loan</field>
+        <field name="model_id" ref="ov_cost_analysis.model_cost_analysis" />
+        <field name="binding_model_id" ref="ov_cost_analysis.model_cost_analysis" />
+        <field name="binding_view_types">form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.update_bank_loan_info()</field>
+    </record>
+</odoo>

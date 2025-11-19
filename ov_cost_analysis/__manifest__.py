@@ -1,0 +1,45 @@
+# -*- coding: utf-8 -*-
+
+{
+    'name': 'Import LC Management',
+    'version': '19.0.1.0.0',
+    'category': 'Tools',
+    'sequence': 10,
+    'author': 'OdooVarse Tech',
+    'summary': 'Import LC Management',
+    'description': 'Import LC Management',
+    'website': "https://odoovarse.xyz/",
+    'depends': [
+        'base',
+        'purchase',
+        'account',
+        'stock',
+        'web',
+    ],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'views/calculate_unit_price_views.xml',
+        'views/cost_analysis_views.xml',
+        'views/res_config_settings_views.xml',
+        'views/expense_area_views.xml',
+        'views/cl_letter_template_views.xml',
+        'views/bank_loan.xml',
+        'views/action_menu.xml',
+        'report/lc_report.xml',
+        'report/lc_letter_report.xml',
+        'data/data.xml',
+    ],
+    'assets': {
+        'web.assets_backend': [
+            'ov_cost_analysis/static/src/js/dashboard.js',
+        ],
+    },
+    'installable': True,
+    'application': True,
+    'auto_install': False,
+    'license': 'OPL-1',
+    'price': 499,
+    'currency': 'USD',
+    "images": ['static/description/banner.png'],
+}

@@ -1,0 +1,1063 @@
+<!-- <t t-name="ImportLcDashBoard">
+    <section class="dashboard_main_section" id="main_section_manager">
+        <style>
+            .c-dashboardInfo {
+            padding: 0.6rem;
+            width: 25%;
+            min-height: 150px;
+            }
+            .c-dashboardInfo .wrap {
+            background: #ddcccc;
+            box-shadow: 2px 10px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 7px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 50px 25px 30px;
+            height: 100%;
+            }
+            .iq-card-body {
+                padding: 15px;
+            }
+            .iq-bg-primary {
+                background: #e7ecee !important;
+                padding:10px;
+            }
+            .fa:before{
+                font-size:20px;
+            }
+            .c-dashboardInfo__title,
+            .c-dashboardInfo__subInfo {
+            color: black;
+            font-size: 1.18em;
+            }
+            .c-dashboardInfo span {
+            display: block;
+            }
+            .c-dashboardInfo__count {
+            font-weight: 600;
+            font-size: 2.5em;
+            line-height: 64px;
+            color: #323c43;
+            }
+            .c-dashboardInfo .wrap:after {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            content: "";
+            }
+            
+            .c-dashboardInfo:nth-child(1) .wrap:after {
+            background: linear-gradient(82.59deg, #00c48c 0%, #00a173
+            100%);
+            }
+            .wrap:hover{
+            -webkit-transform: scale(1.1);
+            -ms-transform: scale(1.1);
+            transform: scale(1.1);
+            transition: 1.5s ease;
+            }
+            .c-dashboardInfo:nth-child(2) .wrap:after {
+            background: linear-gradient(81.67deg, #0084f4 0%, #1a4da2
+            100%);
+            }
+            .c-dashboardInfo:nth-child(3) .wrap:after {
+            background: linear-gradient(69.83deg, #0084f4 0%, #00c48c
+            100%);
+            }
+            .c-dashboardInfo:nth-child(4) .wrap:after {
+            background: linear-gradient(81.67deg, #ff647c 0%, #1f5dc5
+            100%);
+            }
+            .c-dashboardInfo:nth-child(5) .wrap:after {
+            background: linear-gradient(82.59deg, #00c48c 0%, #00a173
+            100%);
+            }
+            .c-dashboardInfo:nth-child(6) .wrap:after {
+            background: linear-gradient(81.67deg, #ff647c 0%, #1f5dc5
+            100%);
+            }
+            .c-dashboardInfo:nth-child(7) .wrap:after {
+            background: linear-gradient(81.67deg, #ff647c 0%, #1f5dc5
+            100%);
+            }
+            .c-dashboardInfo:nth-child(8) .wrap:after {
+            background: linear-gradient(81.67deg, #ff647c 0%, #1f5dc5
+            100%);
+            }
+            .c-dashboardInfo:nth-child(9) .wrap:after {
+            background: linear-gradient(82.59deg, #00c48c 0%, #00a173
+            100%);
+            }
+            .c-dashboardInfo:nth-child(10) .wrap:after {
+            background: linear-gradient(81.67deg, #0084f4 0%, #1a4da2
+            100%);
+            }
+            .c-dashboardInfo:nth-child(11) .wrap:after {
+            background: linear-gradient(69.83deg, #0084f4 0%, #00c48c
+            100%);
+            }
+            .c-dashboardInfo:nth-child(12) .wrap:after {
+            background: linear-gradient(81.67deg, #ff647c 0%, #1f5dc5
+            100%);
+            }
+            .c-dashboardInfo__title svg {
+            color: darkcyan;
+            margin-left: 5px;
+            }
+            .MuiSvgIcon-root-19 {
+            fill: currentColor;
+            width: 1em;
+            height: 1em;
+            display: inline-block;
+            font-size: 24px;
+            transition: fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+            user-select: none;
+            flex-shrink: 0;
+            }
+            .dropbtn {
+            background-color: #04AA6D;
+            color: white;
+            padding: 16px;
+            font-size: 16px;
+            border: none;
+            width: 16px;
+            }
+            
+            .dropdown {
+            position: relative;
+            display: inline-block;
+            }
+            
+            .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f1f1f1;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            }
+            
+            .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            }
+            
+            .dropdown-content a:hover {background-color: #ddd;}
+            
+            .dropdown:hover .dropdown-content {display: block;}
+            
+            .dropdown:hover .dropbtn {background-color: #3e8e41;}
+        </style>
+       <div class="container mt-3">
+        <div class="row justify-content-between pt-4">
+            <div class="col-md-6">
+                <h2>LC Management Dashboard</h2>
+            </div>
+            
+            <div class="col-md-6 d-flex justify-content-end align-items-center">
+                <div class="d-flex align-items-center">
+                    <label for="fromDate">From:</label>
+                    <input type="date" id="fromDate" class="form-control mx-2" />
+                    <label for="toDate">To:</label>
+                    <input type="date" id="toDate" class="form-control mx-2" />
+                    <button class="btn btn-primary mx-2" t-on-click="onAppl<t t-name="ImportLcDashBoard">
+    <section class="dashboard_main_section" id="main_section_manager">
+        <style>
+            .c-dashboardInfo {
+            padding: 0.6rem;
+            width: 25%;
+            min-height: 150px;
+            }
+            .c-dashboardInfo .wrap {
+            background: #ddcccc;
+            box-shadow: 2px 10px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 7px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 50px 25px 30px;
+            height: 100%;
+            }
+            .iq-card-body {
+                padding: 15px;
+            }
+            .iq-bg-primary {
+                background: #e7ecee !important;
+                padding:10px;
+            }
+            .fa:before{
+                font-size:20px;
+            }
+            .c-dashboardInfo__title,
+            .c-dashboardInfo__subInfo {
+            color: black;
+            font-size: 1.18em;
+            }
+            .c-dashboardInfo span {
+            display: block;
+            }
+            .c-dashboardInfo__count {
+            font-weight: 600;
+            font-size: 2.5em;
+            line-height: 64px;
+            color: #323c43;
+            }
+            .c-dashboardInfo .wrap:after {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            content: "";
+            }
+            
+            .c-dashboardInfo:nth-child(1) .wrap:after {
+            background: linear-gradient(82.59deg, #00c48c 0%, #00a173
+            100%);
+            }
+            .wrap:hover{
+            -webkit-transform: scale(1.1);
+            -ms-transform: scale(1.1);
+            transform: scale(1.1);
+            transition: 1.5s ease;
+            }
+            .c-dashboardInfo:nth-child(2) .wrap:after {
+            background: linear-gradient(81.67deg, #0084f4 0%, #1a4da2
+            100%);
+            }
+            .c-dashboardInfo:nth-child(3) .wrap:after {
+            background: linear-gradient(69.83deg, #0084f4 0%, #00c48c
+            100%);
+            }
+            .c-dashboardInfo:nth-child(4) .wrap:after {
+            background: linear-gradient(81.67deg, #ff647c 0%, #1f5dc5
+            100%);
+            }
+            .c-dashboardInfo:nth-child(5) .wrap:after {
+            background: linear-gradient(82.59deg, #00c48c 0%, #00a173
+            100%);
+            }
+            .c-dashboardInfo:nth-child(6) .wrap:after {
+            background: linear-gradient(81.67deg, #ff647c 0%, #1f5dc5
+            100%);
+            }
+            .c-dashboardInfo:nth-child(7) .wrap:after {
+            background: linear-gradient(81.67deg, #ff647c 0%, #1f5dc5
+            100%);
+            }
+            .c-dashboardInfo:nth-child(8) .wrap:after {
+            background: linear-gradient(81.67deg, #ff647c 0%, #1f5dc5
+            100%);
+            }
+            .c-dashboardInfo:nth-child(9) .wrap:after {
+            background: linear-gradient(82.59deg, #00c48c 0%, #00a173
+            100%);
+            }
+            .c-dashboardInfo:nth-child(10) .wrap:after {
+            background: linear-gradient(81.67deg, #0084f4 0%, #1a4da2
+            100%);
+            }
+            .c-dashboardInfo:nth-child(11) .wrap:after {
+            background: linear-gradient(69.83deg, #0084f4 0%, #00c48c
+            100%);
+            }
+            .c-dashboardInfo:nth-child(12) .wrap:after {
+            background: linear-gradient(81.67deg, #ff647c 0%, #1f5dc5
+            100%);
+            }
+            .c-dashboardInfo__title svg {
+            color: darkcyan;
+            margin-left: 5px;
+            }
+            .MuiSvgIcon-root-19 {
+            fill: currentColor;
+            width: 1em;
+            height: 1em;
+            display: inline-block;
+            font-size: 24px;
+            transition: fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+            user-select: none;
+            flex-shrink: 0;
+            }
+            .dropbtn {
+            background-color: #04AA6D;
+            color: white;
+            padding: 16px;
+            font-size: 16px;
+            border: none;
+            width: 16px;
+            }
+            
+            .dropdown {
+            position: relative;
+            display: inline-block;
+            }
+            
+            .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f1f1f1;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            }
+            
+            .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            }
+            
+            .dropdown-content a:hover {background-color: #ddd;}
+            
+            .dropdown:hover .dropdown-content {display: block;}
+            
+            .dropdown:hover .dropbtn {background-color: #3e8e41;}
+        </style>
+       <div class="container mt-3">
+        <div class="row justify-content-between pt-4">
+            <div class="col-md-6">
+                <h2>LC Management Dashboard</h2>
+            </div>
+            
+            <div class="col-md-6 d-flex justify-content-end align-items-center">
+                <div class="d-flex align-items-center">
+                    <label for="fromDate">From:</label>
+                    <input type="date" id="fromDate" class="form-control mx-2" />
+                    <label for="toDate">To:</label>
+                    <input type="date" id="toDate" class="form-control mx-2" />
+                    <button class="btn btn-primary mx-2" t-on-click="onApplyCustomDate">Apply</button>
+                </div>
+                <b style="white-space: nowrap;padding-right: 8px; padding-top: 8px; margin-left: 10px;">Filter by:</b>
+                <select id="filter_selection" class="form-control" style="width: 160px;" t-on-change="onFilterChange">
+                    <option id="day" value="day" selected="">Today</option>
+                    <option id="this_week" value="this_week">This Week</option>
+                    <option id="this_month" value="this_month">This Month</option>
+                    <option id="this_year" value="this_year">This Year</option>
+                </select>
+            </div>
+        </div>
+       </div>
+        <div id="root">
+            
+            <div class="container mt-4">
+                <div class="row">
+                    <div class="col-md-3 c-dashboardInfo" t-att-id="draft" t-on-click="onDraftClick">
+                        <a target="_blank" id="draft">
+                            <div class="iq-card iq-card-block iq-card-stretch iq-card-height rounded" style="background-color:#1E3D73!important">
+                                <div class="iq-card-body">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="icon iq-icon-box rounded iq-bg-primary rounded shadow" data-wow-delay="0.2s">
+                                            <i class="fa fa-plus-circle" aria-hidden="true">
+                                            </i>
+                                        </div>
+                                        <div class="iq-text">
+                                            <h6 class="text-light fw-bolder">
+                                                New
+                                            </h6>
+                                            <h3 class="text-light text-end">
+                                                <span class="count text-light" t-esc="state.draftValue"></span>
+    
+                                            </h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3 c-dashboardInfo" t-att-id="posted" t-on-click="onPostedClick">
+                        <a target="_blank" id="posted">
+                            <div class="iq-card iq-card-block iq-card-stretch iq-card-height bg-warning rounded">
+                                <div class="iq-card-body">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="icon iq-icon-box rounded iq-bg-primary rounded shadow" data-wow-delay="0.2s">
+                                            <i class="fa fa-check-circle text-warning" aria-hidden="true">
+                                            </i>
+                                        </div>
+                                        <div class="iq-text">
+                                            <h6 class="text-light fw-bolder">
+                                                Confirm
+                                            </h6>
+                                            <h3 class="text-light text-end">
+                                                <span class="count text-light" t-esc="state.postedValue"></span>
+                                            </h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div  class="col-md-3 c-dashboardInfo" t-att-id="po" t-on-click="onPOClick">
+                        <a target="_blank" id="po">
+                            <div class="iq-card iq-card-block iq-card-stretch iq-card-height bg-success rounded">
+                                <div class="iq-card-body">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="icon iq-icon-box rounded iq-bg-primary rounded shadow" data-wow-delay="0.2s">
+                                            <i class="fa fa-credit-card-alt text-success">
+                                            </i>
+                                        </div>
+                                        <div class="iq-text">
+                                            <h6 class="text-light fw-bolder">
+                                                Purchase Order
+                                            </h6>
+                                            <h3 class="text-light text-end">
+                                                <span class="count text-light" t-esc="state.poValue"></span>
+                                            </h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3 c-dashboardInfo" t-att-id="bill" t-on-click="onBillClick">
+                        <a target="_blank"  id="bill">
+                            <div class="iq-card iq-card-block iq-card-stretch iq-card-height bg-danger rounded">
+                                <div class="iq-card-body">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="icon iq-icon-box rounded iq-bg-primary rounded shadow" data-wow-delay="0.2s">
+                                            <i class="fa fa-money text-danger">
+                                            </i>
+                                        </div>
+                                        <div class="iq-text">
+                                            <h6 class="text-light fw-bolder">
+                                                Direct Billing
+                                            </h6>
+                                            <h3 class="text-light text-end">
+                                                <span class="count text-light" t-esc="state.billValue"></span>
+                                            </h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="row row-cols-lg-3 row-cols-md-3 row-cols-12 align-items-stretch text-center mt-5">
+                    <div class="col-md-3 c-dashboardInfo" t-att-id="draft" t-on-click="onDraftClick">
+                        <div class="wrap">
+                            <h4 class="heading">New</h4><t t-name="ImportLcDashBoard">
+    <section class="dashboard_main_section" id="main_section_manager">
+        <style>
+            .c-dashboardInfo {
+            padding: 0.6rem;
+            width: 25%;
+            min-height: 150px;
+            }
+            .c-dashboardInfo .wrap {
+            background: #ddcccc;
+            box-shadow: 2px 10px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 7px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 50px 25px 30px;
+            height: 100%;
+            }
+            .iq-card-body {
+                padding: 15px;
+            }
+            .iq-bg-primary {
+                background: #e7ecee !important;
+                padding:10px;
+            }
+            .fa:before{
+                font-size:20px;
+            }
+            .c-dashboardInfo__title,
+            .c-dashboardInfo__subInfo {
+            color: black;
+            font-size: 1.18em;
+            }
+            .c-dashboardInfo span {
+            display: block;
+            }
+            .c-dashboardInfo__count {
+            font-weight: 600;
+            font-size: 2.5em;
+            line-height: 64px;
+            color: #323c43;
+            }
+            .c-dashboardInfo .wrap:after {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            content: "";
+            }
+            
+            .c-dashboardInfo:nth-child(1) .wrap:after {
+            background: linear-gradient(82.59deg, #00c48c 0%, #00a173
+            100%);
+            }
+            .wrap:hover{
+            -webkit-transform: scale(1.1);
+            -ms-transform: scale(1.1);
+            transform: scale(1.1);
+            transition: 1.5s ease;
+            }
+            .c-dashboardInfo:nth-child(2) .wrap:after {
+            background: linear-gradient(81.67deg, #0084f4 0%, #1a4da2
+            100%);
+            }
+            .c-dashboardInfo:nth-child(3) .wrap:after {
+            background: linear-gradient(69.83deg, #0084f4 0%, #00c48c
+            100%);
+            }
+            .c-dashboardInfo:nth-child(4) .wrap:after {
+            background: linear-gradient(81.67deg, #ff647c 0%, #1f5dc5
+            100%);
+            }
+            .c-dashboardInfo:nth-child(5) .wrap:after {
+            background: linear-gradient(82.59deg, #00c48c 0%, #00a173
+            100%);
+            }
+            .c-dashboardInfo:nth-child(6) .wrap:after {
+            background: linear-gradient(81.67deg, #ff647c 0%, #1f5dc5
+            100%);
+            }
+            .c-dashboardInfo:nth-child(7) .wrap:after {
+            background: linear-gradient(81.67deg, #ff647c 0%, #1f5dc5
+            100%);
+            }
+            .c-dashboardInfo:nth-child(8) .wrap:after {
+            background: linear-gradient(81.67deg, #ff647c 0%, #1f5dc5
+            100%);
+            }
+            .c-dashboardInfo:nth-child(9) .wrap:after {
+            background: linear-gradient(82.59deg, #00c48c 0%, #00a173
+            100%);
+            }
+            .c-dashboardInfo:nth-child(10) .wrap:after {
+            background: linear-gradient(81.67deg, #0084f4 0%, #1a4da2
+            100%);
+            }
+            .c-dashboardInfo:nth-child(11) .wrap:after {
+            background: linear-gradient(69.83deg, #0084f4 0%, #00c48c
+            100%);
+            }
+            .c-dashboardInfo:nth-child(12) .wrap:after {
+            background: linear-gradient(81.67deg, #ff647c 0%, #1f5dc5
+            100%);
+            }
+            .c-dashboardInfo__title svg {
+            color: darkcyan;
+            margin-left: 5px;
+            }
+            .MuiSvgIcon-root-19 {
+            fill: currentColor;
+            width: 1em;
+            height: 1em;
+            display: inline-block;
+            font-size: 24px;
+            transition: fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+            user-select: none;
+            flex-shrink: 0;
+            }
+            .dropbtn {
+            background-color: #04AA6D;
+            color: white;
+            padding: 16px;
+            font-size: 16px;
+            border: none;
+            width: 16px;
+            }
+            
+            .dropdown {
+            position: relative;
+            display: inline-block;
+            }
+            
+            .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f1f1f1;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            }
+            
+            .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            }
+            
+            .dropdown-content a:hover {background-color: #ddd;}
+            
+            .dropdown:hover .dropdown-content {display: block;}
+            
+            .dropdown:hover .dropbtn {background-color: #3e8e41;}
+        </style>
+       <div class="container mt-3">
+        <div class="row justify-content-between pt-4">
+            <div class="col-md-6">
+                <h2>LC Management Dashboard</h2>
+            </div>
+            
+            <div class="col-md-6 d-flex justify-content-end align-items-center">
+                <div class="d-flex align-items-center">
+                    <label for="fromDate">From:</label>
+                    <input type="date" id="fromDate" class="form-control mx-2" />
+                    <label for="toDate">To:</label>
+                    <input type="date" id="toDate" class="form-control mx-2" />
+                    <button class="btn btn-primary mx-2" t-on-click="onApplyCustomDate">Apply</button>
+                </div>
+                <b style="white-space: nowrap;padding-right: 8px; padding-top: 8px; margin-left: 10px;">Filter by:</b>
+                <select id="filter_selection" class="form-control" style="width: 160px;" t-on-change="onFilterChange">
+                    <option id="day" value="day" selected="">Today</option>
+                    <option id="this_week" value="this_week">This Week</option>
+                    <option id="this_month" value="this_month">This Month</option>
+                    <option id="this_year" value="this_year">This Year</option>
+                </select>
+            </div>
+        </div>
+       </div>
+        
+        <div id="root">
+            
+            <div class="container mt-4">
+                <div class="row">
+                    <div class="col-md-3 c-dashboardInfo" t-att-id="draft" t-on-click="onDraftClick">
+                        <a target="_blank" id="draft">
+                            <div class="iq-card iq-card-block iq-card-stretch iq-card-height rounded" style="background-color:#1E3D73!important">
+                                <div class="iq-card-body">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="icon iq-icon-box rounded iq-bg-primary rounded shadow" data-wow-delay="0.2s">
+                                            <i class="fa fa-plus-circle" aria-hidden="true">
+                                            </i>
+                                        </div>
+                                        <div class="iq-text">
+                                            <h6 class="text-light fw-bolder">
+                                                New
+                                            </h6>
+                                            <h3 class="text-light text-end">
+                                                <span class="count text-light" t-esc="state.draftValue"></span>
+    
+                                            </h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3 c-dashboardInfo" t-att-id="posted" t-on-click="onPostedClick">
+                        <a target="_blank" id="posted">
+                            <div class="iq-card iq-card-block iq-card-stretch iq-card-height bg-warning rounded">
+                                <div class="iq-card-body">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="icon iq-icon-box rounded iq-bg-primary rounded shadow" data-wow-delay="0.2s">
+                                            <i class="fa fa-check-circle text-warning" aria-hidden="true">
+                                            </i>
+                                        </div>
+                                        <div class="iq-text">
+                                            <h6 class="text-light fw-bolder">
+                                                Confirm
+                                            </h6>
+                                            <h3 class="text-light text-end">
+                                                <span class="count text-light" t-esc="state.postedValue"></span>
+                                            </h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div  class="col-md-3 c-dashboardInfo" t-att-id="po" t-on-click="onPOClick">
+                        <a target="_blank" id="po">
+                            <div class="iq-card iq-card-block iq-card-stretch iq-card-height bg-success rounded">
+                                <div class="iq-card-body">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="icon iq-icon-box rounded iq-bg-primary rounded shadow" data-wow-delay="0.2s">
+                                            <i class="fa fa-credit-card-alt text-success">
+                                            </i>
+                                        </div>
+                                        <div class="iq-text">
+                                            <h6 class="text-light fw-bolder">
+                                                Purchase Order
+                                            </h6>
+                                            <h3 class="text-light text-end">
+                                                <span class="count text-light" t-esc="state.poValue"></span>
+                                            </h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3 c-dashboardInfo" t-att-id="bill" t-on-click="onBillClick">
+                        <a target="_blank"  id="bill">
+                            <div class="iq-card iq-card-block iq-card-stretch iq-card-height bg-danger rounded">
+                                <div class="iq-card-body">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="icon iq-icon-box rounded iq-bg-primary rounded shadow" data-wow-delay="0.2s">
+                                            <i class="fa fa-money text-danger">
+                                            </i>
+                                        </div>
+                                        <div class="iq-text">
+                                            <h6 class="text-light fw-bolder">
+                                                Direct Billing
+                                            </h6>
+                                            <h3 class="text-light text-end">
+                                                <span class="count text-light" t-esc="state.billValue"></span>
+                                            </h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="row row-cols-lg-3 row-cols-md-3 row-cols-12 align-items-stretch text-center mt-5">
+                    <div class="col-md-3 c-dashboardInfo" t-att-id="draft" t-on-click="onDraftClick">
+                        <div class="wrap">
+                            <h4 class="heading">New</h4>
+                            <span class="count text-light" t-esc="state.draftValue"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 c-dashboardInfo" t-att-id="posted" t-on-click="onPostedClick">
+                        <div class="wrap">
+                            <h4 class="heading">Confirm</h4>
+                            <span class="count text-light" t-esc="state.postedValue"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 c-dashboardInfo" t-att-id="po" t-on-click="onPOClick">
+                        <div class="wrap">
+                            <h4 class="heading">Purchase Order</h4>
+                            <span class="count text-light" t-esc="state.poValue"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 c-dashboardInfo" t-att-id="bill" t-on-click="onBillClick">
+                        <div class="wrap">
+                            <h4 class="heading">Direct Billing</h4>
+                            <span class="count text-light" t-esc="state.billValue"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <br />
+                <div class="row">
+                    <div class="col-6">
+                        <h3 class="text-center">Top 5 LC</h3>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Partner</th>
+                                    <th>Bank Partner</th>
+                                    <th>Account Name</th>
+                                    <th>Currency</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="state.topUsers" t-as="user" t-key="user.partner_id">
+                                    <tr>
+                                        <td><t t-esc="user.partner_id" /></td>
+                                        <td><t t-esc="user.bank_partner_id" /></td>
+                                        <td><t t-esc="user.ac_name" /></td>
+                                        <td><t t-esc="user.currency_id" /></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-6">
+                        <h3 class="text-center">Top 5 Products</h3>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Unit Price</th>
+                                    <th>Quantity</th>
+                                    <th>Price Global</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="state.topProducts" t-as="product" t-key="product.product_id">
+                                    <tr>
+                                        <td><t t-esc="product.product_id" /></td>
+                                        <td><t t-esc="product.unit_price" /></td>
+                                        <td><t t-esc="product.quantity" /></td>
+                                        <td><t t-esc="product.price_global" /></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</t> 
+
+                            <span class="count text-light" t-esc="state.draftValue"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 c-dashboardInfo" t-att-id="posted" t-on-click="onPostedClick">
+                        <div class="wrap">
+                            <h4 class="heading">Confirm</h4>
+                            <span class="count text-light" t-esc="state.postedValue"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 c-dashboardInfo" t-att-id="po" t-on-click="onPOClick">
+                        <div class="wrap">
+                            <h4 class="heading">Purchase Order</h4>
+                            <span class="count text-light" t-esc="state.poValue"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 c-dashboardInfo" t-att-id="bill" t-on-click="onBillClick">
+                        <div class="wrap">
+                            <h4 class="heading">Direct Billing</h4>
+                            <span class="count text-light" t-esc="state.billValue"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <br />
+                <div class="row">
+                    <div class="col-6">
+                        <h3 class="text-center">Top 5 LC</h3>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Partner</th>
+                                    <th>Bank Partner</th>
+                                    <th>Account Name</th>
+                                    <th>Currency</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="state.topUsers" t-as="user" t-key="user.partner_id">
+                                    <tr>
+                                        <td><t t-esc="user.partner_id" /></td>
+                                        <td><t t-esc="user.bank_partner_id" /></td>
+                                        <td><t t-esc="user.ac_name" /></td>
+                                        <td><t t-esc="user.currency_id" /></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-6">
+                        <h3 class="text-center">Top 5 Products</h3>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Unit Price</th>
+                                    <th>Quantity</th>
+                                    <th>Price Global</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="state.topProducts" t-as="product" t-key="product.product_id">
+                                    <tr>
+                                        <td><t t-esc="product.product_id" /></td>
+                                        <td><t t-esc="product.unit_price" /></td>
+                                        <td><t t-esc="product.quantity" /></td>
+                                        <td><t t-esc="product.price_global" /></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+yCustomDate">Apply</button>
+                </div>
+                <b style="white-space: nowrap;padding-right: 8px; padding-top: 8px; margin-left: 10px;">Filter by:</b>
+                <select id="filter_selection" class="form-control" style="width: 160px;" t-on-change="onFilterChange">
+                    <option id="day" value="day" selected="">Today</option>
+                    <option id="this_week" value="this_week">This Week</option>
+                    <option id="this_month" value="this_month">This Month</option>
+                    <option id="this_year" value="this_year">This Year</option>
+                </select>
+            </div>
+        </div>
+       </div>
+        
+        <div id="root">
+            
+            <div class="container mt-4">
+                <div class="row">
+                    <div class="col-md-3 c-dashboardInfo" t-att-id="draft" t-on-click="onDraftClick">
+                        <a target="_blank" id="draft">
+                            <div class="iq-card iq-card-block iq-card-stretch iq-card-height rounded" style="background-color:#1E3D73!important">
+                                <div class="iq-card-body">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="icon iq-icon-box rounded iq-bg-primary rounded shadow" data-wow-delay="0.2s">
+                                            <i class="fa fa-plus-circle" aria-hidden="true">
+                                            </i>
+                                        </div>
+                                        <div class="iq-text">
+                                            <h6 class="text-light fw-bolder">
+                                                New
+                                            </h6>
+                                            <h3 class="text-light text-end">
+                                                <span class="count text-light" t-esc="state.draftValue"></span>
+    
+                                            </h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3 c-dashboardInfo" t-att-id="posted" t-on-click="onPostedClick">
+                        <a target="_blank" id="posted">
+                            <div class="iq-card iq-card-block iq-card-stretch iq-card-height bg-warning rounded">
+                                <div class="iq-card-body">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="icon iq-icon-box rounded iq-bg-primary rounded shadow" data-wow-delay="0.2s">
+                                            <i class="fa fa-check-circle text-warning" aria-hidden="true">
+                                            </i>
+                                        </div>
+                                        <div class="iq-text">
+                                            <h6 class="text-light fw-bolder">
+                                                Confirm
+                                            </h6>
+                                            <h3 class="text-light text-end">
+                                                <span class="count text-light" t-esc="state.postedValue"></span>
+                                            </h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div  class="col-md-3 c-dashboardInfo" t-att-id="po" t-on-click="onPOClick">
+                        <a target="_blank" id="po">
+                            <div class="iq-card iq-card-block iq-card-stretch iq-card-height bg-success rounded">
+                                <div class="iq-card-body">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="icon iq-icon-box rounded iq-bg-primary rounded shadow" data-wow-delay="0.2s">
+                                            <i class="fa fa-credit-card-alt text-success">
+                                            </i>
+                                        </div>
+                                        <div class="iq-text">
+                                            <h6 class="text-light fw-bolder">
+                                                Purchase Order
+                                            </h6>
+                                            <h3 class="text-light text-end">
+                                                <span class="count text-light" t-esc="state.poValue"></span>
+                                            </h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3 c-dashboardInfo" t-att-id="bill" t-on-click="onBillClick">
+                        <a target="_blank"  id="bill">
+                            <div class="iq-card iq-card-block iq-card-stretch iq-card-height bg-danger rounded">
+                                <div class="iq-card-body">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="icon iq-icon-box rounded iq-bg-primary rounded shadow" data-wow-delay="0.2s">
+                                            <i class="fa fa-money text-danger">
+                                            </i>
+                                        </div>
+                                        <div class="iq-text">
+                                            <h6 class="text-light fw-bolder">
+                                                Direct Billing
+                                            </h6>
+                                            <h3 class="text-light text-end">
+                                                <span class="count text-light" t-esc="state.billValue"></span>
+                                            </h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="row row-cols-lg-3 row-cols-md-3 row-cols-12 align-items-stretch text-center mt-5">
+                    <div class="col-md-3 c-dashboardInfo" t-att-id="draft" t-on-click="onDraftClick">
+                        <div class="wrap">
+                            <h4 class="heading">New</h4>
+                            <span class="count text-light" t-esc="state.draftValue"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 c-dashboardInfo" t-att-id="posted" t-on-click="onPostedClick">
+                        <div class="wrap">
+                            <h4 class="heading">Confirm</h4>
+                            <span class="count text-light" t-esc="state.postedValue"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 c-dashboardInfo" t-att-id="po" t-on-click="onPOClick">
+                        <div class="wrap">
+                            <h4 class="heading">Purchase Order</h4>
+                            <span class="count text-light" t-esc="state.poValue"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 c-dashboardInfo" t-att-id="bill" t-on-click="onBillClick">
+                        <div class="wrap">
+                            <h4 class="heading">Direct Billing</h4>
+                            <span class="count text-light" t-esc="state.billValue"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <br />
+                <div class="row">
+                    <div class="col-6">
+                        <h3 class="text-center">Top 5 LC</h3>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Partner</th>
+                                    <th>Bank Partner</th>
+                                    <th>Account Name</th>
+                                    <th>Currency</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="state.topUsers" t-as="user" t-key="user.partner_id">
+                                    <tr>
+                                        <td><t t-esc="user.partner_id" /></td>
+                                        <td><t t-esc="user.bank_partner_id" /></td>
+                                        <td><t t-esc="user.ac_name" /></td>
+                                        <td><t t-esc="user.currency_id" /></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-6">
+                        <h3 class="text-center">Top 5 Products</h3>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Unit Price</th>
+                                    <th>Quantity</th>
+                                    <th>Price Global</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="state.topProducts" t-as="product" t-key="product.product_id">
+                                    <tr>
+                                        <td><t t-esc="product.product_id" /></td>
+                                        <td><t t-esc="product.unit_price" /></td>
+                                        <td><t t-esc="product.quantity" /></td>
+                                        <td><t t-esc="product.price_global" /></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</t> -->

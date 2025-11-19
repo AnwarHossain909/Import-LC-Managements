@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Simple groups without complex category assignments -->
+        <record id="access_category_lc_user" model="res.groups">
+            <field name="name">Import LC / User</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <record id="access_category_lc_import_manager" model="res.groups">
+            <field name="name">Import LC / Manager</field>
+            <field name="implied_ids" eval="[(4, ref('access_category_lc_user'))]"/>
+        </record>
+
+        <record id="access_category_lc_po_request" model="res.groups">
+            <field name="name">Import LC / PO Access</field>
+            <field name="implied_ids" eval="[(4, ref('access_category_lc_user'))]"/>
+        </record>
+
+        <record id="access_category_lc_bill" model="res.groups">
+            <field name="name">Import LC / Bill Access</field>
+            <field name="implied_ids" eval="[(4, ref('access_category_lc_user'))]"/>
+        </record>
+    </data>
+</odoo>

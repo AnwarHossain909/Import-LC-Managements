@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- form for wizard -->
+        <record id="view_bank_loan_wizard_form" model="ir.ui.view">
+            <field name="name">bank.loan.wizard.form</field>
+            <field name="model">bank.loan.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Create Bank Loan">
+                    <sheet>
+                        <group>
+                            <field name="date" string="Entry Date"/>
+                            <field class="oe_inline" name="advance_amount"/>
+                        </group>
+                        <group>
+                            <field name="payment_journal_id"/>
+                        </group>
+                        <group>
+                            <field name="reference"/>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button class="btn-primary" name="create_bank_loan_from_wiz" string="Create Loan" type="object"/>
+                        <button class="btn-secondary" special="cancel" string="Cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+        <!-- form for wizard -->
+        <record id="view_bank_local_payment_wizard_form" model="ir.ui.view">
+            <field name="name">bank.loan.wizard.form</field>
+            <field name="model">bank.loan.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Local Payment">
+                    <sheet>
+                        <group>
+                            <field name="date" string="Entry Date"/>
+                            <field class="oe_inline" name="payment_amount"/>
+                        </group>
+                        <group>
+                            <field name="payment_journal_id"/>
+                        </group>
+                        <group>
+                            <field name="reference"/>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button class="btn-primary" name="post_local_agent_payment" string="Post Local Agent Payment" type="object"/>
+                        <button class="btn-secondary" special="cancel" string="Cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+        <!-- list for bank loan -->
+        <record id="view_bank_loan_list" model="ir.ui.view">
+            <field name="name">bank.loan.list</field>
+            <field name="model">bank.loan</field>
+            <field name="arch" type="xml">
+                <list string="Bank Loan">
+                    <field name="lc_number"/>
+                    <field name="due_date"/>
+                    <field name="due_amount"/>
+                </list>
+            </field>
+        </record>
+        
+        <!-- form for loan -->
+        <record id="view_bank_loan_form" model="ir.ui.view">
+            <field name="name">bank.loan.form</field>
+            <field name="model">bank.loan</field>
+            <field name="arch" type="xml">
+                <form string="Bank Loan">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="lc_number"/>
+                                <field name="bank_name"/>
+                                <field name="branch_name"/>
+                                <field name="ac_no"/>
+                                <field name="date_issued"/>
+                                <field name="due_date"/>
+                            </group>
+                            <group>
+                                <field name="loan_amount"/>
+                                <field name="advance_amount"/>
+                                <field name="due_amount"/>
+                                <field name="paid_amount"/>
+                                <field name="interest"/>
+                                <field name="journal_entries_ids" widget="many2many_tags"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <record id="action_bank_loan" model="ir.actions.act_window">
+            <field name="name">Bank Loan</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">bank.loan</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        
+        <!-- form for wizard -->
+        <record id="view_bank_loan_valiation_wizard_form" model="ir.ui.view">
+            <field name="name">bank.loan.adjustment.wizard.form</field>
+            <field name="model">bank.loan.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Adjust Bank Loan">
+                    <sheet>
+                        <group>
+                            <field name="total_loan_amount" string="Previous Loan Amount"/>
+                        </group>
+                        <group>
+                            <field name="date" string="Entry Date"/>
+                            <field name="loan_amount" string="New Loan Value"/>
+                            <field name="is_paid_or_loan" widget="radio"/>
+                            <field invisible="is_paid_or_loan == 'loan'" name="payment_journal_id"/>
+                        </group>
+                        <group>
+                            <field name="reference"/>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button class="btn-primary" name="validate_bank_loan_from_wiz" string="Adjust Loan" type="object"/>
+                        <button class="btn-secondary" special="cancel" string="Cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+        <!-- form for wizard -->
+        <record id="view_bank_loan_adjustment_wizard_form" model="ir.ui.view">
+            <field name="name">bank.loan.adjustment.wizard.form</field>
+            <field name="model">bank.loan.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Adjust Bank Loan">
+                    <sheet>
+                        <group>
+                            <field name="total_loan_amount" string="Previous Loan Amount"/>
+                        </group>
+                        <group>
+                            <field name="date" string="Entry Date"/>
+                            <field name="loan_amount" string="New Loan Value"/>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button class="btn-primary" name="adjust_bank_loan_from_wiz" string="Adjust Loan" type="object"/>
+                        <button class="btn-secondary" special="cancel" string="Cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+        <!-- form for wizard -->
+        <record id="view_bank_loan_payment_wizard_form" model="ir.ui.view">
+            <field name="name">bank.loan.payment.wizard.form</field>
+            <field name="model">bank.loan.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Pay Bank Loan">
+                    <sheet>
+                        <group>
+                            <field name="date" string="Entry Date"/>
+                            <field invisible="1" name="lc_id"/>
+                            <field name="payment_journal_id" required="1"/>
+                        </group>
+                        <group>
+                            <field name="payment_amount" required="1"/>
+                            <field name="add_interest"/>
+                            <field invisible="add_interest == 'False'" name="interest"/>
+                        </group>
+                        <group>
+                            <field name="reference"/>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button class="btn-primary" name="action_make_loan_payment" string="Register Loan Payment" type="object"/>
+                        <button class="btn-secondary" special="cancel" string="Cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+        <record id="view_update_bank_loan_info_wizard_form" model="ir.ui.view">
+            <field name="name">bank.loan.wizard.form</field>
+            <field name="model">bank.loan.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Update Bank Loan">
+                    <sheet>
+                        <group>
+                            <group string="Bank Advance">
+                                <field invisible="1" name="lc_id"/>
+                                <field name="date" string="Entry Date"/>
+                                <field name="loan_amount" string="LC Amount (Converted)"/>
+                                <field name="advance_amount" string="Extra Advance"/>
+                                <field name="additional_amount"/>
+                                <field name="payment_journal_id"/>
+                                <field name="reference"/>
+                            </group>
+                            <group string="Local Advance">
+                                <field name="date" string="Entry Date"/>
+                                <field name="advance_amount_local"/>
+                                <field name="payment_journal_id_local"/>
+                                <field name="reference_local"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button class="btn-primary" name="confirm_additional_charges" string="Confirm" type="object"/>
+                        <button class="btn-secondary" special="cancel" string="Cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

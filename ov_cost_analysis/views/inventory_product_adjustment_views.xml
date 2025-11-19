@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="inventory_product_adjustment_form" model="ir.ui.view">
+            <field name="name">inventory.product.adjustment.view</field>
+            <field name="model">inventory.product.adjustment</field>
+            <field eval="15" name="priority"/>
+            <field name="arch" type="xml">
+                <form string="inventory product adjustment">
+                    <header>
+                        <button class="btn-primary" invisible="state == 'deliver'" name="action_validate_adjustment" string="Validate" type="object"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Title"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="date" required="1"/>
+                                <field invisible="1" name="group_id"/>
+                                <field name="adjustment_type"/>
+                            </group>
+                            <group>
+                                <field name="branch_id" required="1"/>
+                                <field name="employee_id"/>
+                                <field name="inventory_id" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="adjustment_line_ids" string="Items">
+                                <field context="{'default_group_id':group_id}" name="adjustment_line_ids">
+                                    <tree editable="bottom">
+                                        <field invisible="1" name="group_id"/>
+                                        <field name="product_id" required="1"/>
+                                        <field name="uom_id" required="1"/>
+                                        <field column_invisible="parent.adjustment_type == 'in'" domain="[('product_id','=',product_id)]" name="prod_lot_id" required="parent.adjustment_type == 'out'"/>
+                                        <field column_invisible="parent.adjustment_type == 'out'" name="prod_lot_name" required="parent.adjustment_type == 'in'"/>
+                                        <field name="quantity" required="1"/>
+                                        <field name="unit_cost" required="1"/>
+                                    </tree></field>
+                            </page>
+                        </notebook>
+                        <label for="description" readonly="state in ['deliver']" string="Transfer Reason"/>
+                        <field name="description" readonly="state in ['deliver']"/>
+                    </sheet>
+                </form></field>
+        </record>
+        <record id="inventory_product_adjustment_tree" model="ir.ui.view">
+            <field name="name">inventory.product.adjustment.tree.view</field>
+            <field name="model">inventory.product.adjustment</field>
+            <field name="arch" type="xml">
+                <tree string="Inventory Product Adjustment">
+                    <field name="name"/>
+                    <field name="date" required="1"/>
+                    <!-- <field name="group_id"/> -->
+                    <field name="adjustment_type"/>
+                    <field name="branch_id" required="1"/>
+                    <field name="employee_id"/>
+                    <field name="inventory_id" readonly="1"/>
+                    <field name="state"/>
+                </tree></field>
+        </record>
+        <record id="inventory_product_adjustment_action" model="ir.actions.act_window">
+            <field name="name">Product Adjustment</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">inventory.product.adjustment</field>
+            <field name="view_mode">tree,form</field>
+            <field eval="[(5, 0, 0),                 (0, 0, {'view_mode': 'tree', 'view_id': ref('inventory_product_adjustment_tree')}),                 (0, 0, {'view_mode': 'form', 'view_id': ref('inventory_product_adjustment_form')})]" name="view_ids"/>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    There is no examples click here to add new ModelTitle.
+                </p></field>
+        </record>
+        <record id="view_stock_quant_tree_view" model="ir.ui.view">
+            <field name="name">Stock Quant</field>
+            <field name="model">stock.quant</field>
+            <field name="inherit_id" ref="stock.view_stock_quant_tree_editable"/>
+            <field name="arch" type="xml">
+                <field name="available_quantity" position="after">
+                    <field name="unit_cost"/></field>
+                <field name="value" position="replace">
+                    <field name="total_cost"/></field></field>
+        </record>
+    </data>
+</odoo>

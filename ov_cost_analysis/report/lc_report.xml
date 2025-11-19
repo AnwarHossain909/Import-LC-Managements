@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+
+        <report
+            id="action_lc_management_report"
+            model="cost.analysis"
+            string="LC Report"
+            report_type="qweb-html"
+            name="ov_cost_analysis.action_lc_management_report_document"
+            file="ov_cost_analysis.action_lc_management_report_document"
+        />
+
+        <template id="action_lc_management_report_document">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div style="text-align: center; margin-bottom: 20px">
+                            <h2>LC Report</h2>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-7">
+                                <div class="row">
+                                    <div class="col-4">Vendor</div>
+                                    <div class="col-8">: <span t-esc="docs.partner_id.name"/></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">LC No.</div>
+                                    <div class="col-8">: <span t-esc="docs.lc_number"/></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">LC Value</div>
+                                    <div class="col-8">: <span t-esc="docs.lc_value"/></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">Exchange Rate</div>
+                                    <div class="col-8">: <span t-esc="docs.exchange_rate"/></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">Converted LC Value</div>
+                                    <div class="col-8">: <span t-esc="docs.lc_value_converted"/></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">Bank Partner</div>
+                                    <div class="col-8">: <span t-esc="docs.bank_partner_id.name"/></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">Branch Name</div>
+                                    <div class="col-8">: <span t-esc="docs.branch_name"/></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">A/C Name</div>
+                                    <div class="col-8">: <span t-esc="docs.ac_name"/></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">A/C No</div>
+                                    <div class="col-8">: <span t-esc="docs.ac_no"/></div>
+                                </div>
+                            </div>
+                            <div class="col-5">
+                                <div class="row">
+                                    <div class="col-4">Currency</div>
+                                    <div class="col-8">: <span t-esc="docs.currency_id.name"/></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">Initial Date</div>
+                                    <div class="col-8">: <span t-esc="docs.initial_date"/></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">Validation Date</div>
+                                    <div class="col-8">: <span t-esc="docs.validation_date"/></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">Margin Rate</div>
+                                    <div class="col-8">: <span t-esc="docs.margin_rate"/></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">Margin Amount</div>
+                                    <div class="col-8">: <span t-esc="docs.margin_amount"/></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">Other LC Expense</div>
+                                    <div class="col-8">: <span t-esc="docs.other_lc_expense"/></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">Advance Amount</div>
+                                    <div class="col-8">: <span t-esc="docs.advance_amount"/></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" style="margin-top:30px">
+                            <div class="col-12"><strong>Product List</strong></div>
+                        </div>
+
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Product</th>
+                                    <th scope="col">UOM</th>
+                                    <th scope="col" class="text-right">Unit Price</th>
+                                    <th scope="col" class="text-right">Quantity</th>
+                                    <th scope="col" class="text-right">Price Global</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="docs.product_list_ids" t-as="line">
+                                    <tr>
+                                        <td><t t-esc="line.product_id.name"/></td>
+                                        <td><t t-esc="line.uom.name"/></td>
+                                        <td class="text-right"><t t-esc="line.unit_price"/></td>
+                                        <td class="text-right"><t t-esc="line.quantity"/></td>
+                                        <td class="text-right"><t t-esc="line.price_global"/></td>
+                                    </tr>
+                                </t>
+                                <tr>
+                                    <td class="text-right" colspan="4"><b>Total Cost</b></td>
+                                    <td class="text-right"><b><t t-esc="docs.total_price_global"/></b></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="row" style="margin-top:30px">
+                            <div class="col-12"><strong>Bank Loans</strong></div>
+                        </div>
+
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="text-right">Total Amount</th>
+                                    <th scope="col" class="text-right">Advance Amount</th>
+                                    <th scope="col" class="text-right">Due Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="total_qy" t-value="0"/>
+                                <t t-foreach="docs.bank_loan_ids" t-as="line">
+                                    <tr>
+                                        <td class="text-right"><t t-esc="line.loan_amount"/></td>
+                                        <td class="text-right"><t t-esc="line.advance_amount"/></td>
+                                        <td class="text-right"><t t-esc="line.due_amount"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <div class="row" style="margin-top:30px">
+                            <div class="col-12"><strong>External Expenses</strong></div>
+                        </div>
+
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Expense Area</th>
+                                    <th scope="col">Details</th>
+                                    <th scope="col" class="text-right">Amount</th>
+                                    <th scope="col" class="text-right">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="docs.expense_area_ids" t-as="line">
+                                    <tr>
+                                        <td><t t-esc="line.expense_area_id.name"/></td>
+                                        <td><t t-esc="line.details"/></td>
+                                        <td class="text-right"><t t-esc="line.amount"/></td>
+                                        <td class="text-right"><t t-esc="line.status"/></td>
+                                    </tr>
+                                </t>
+                                <tr>
+                                    <td class="text-right" colspan="3"><b>Total Expense</b></td>
+                                    <td class="text-right"><b><t t-esc="docs.total_expense"/></b></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+                </t>
+            </t>
+        </template>
+
+    </data>
+</odoo>

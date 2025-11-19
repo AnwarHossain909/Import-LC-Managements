@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--Certificate -->
+    <record id="view_lc_letter_management_list" model="ir.ui.view">
+        <field name="name">LC Letter Management</field>
+        <field name="model">lc.letter.management</field>
+        <field name="arch" type="xml">
+            <list string="Certificate Management">
+                <field name="name"/>
+                <field name="ref_no"/>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <field name="date"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    
+    <record id="view_lc_letter_management_search" model="ir.ui.view">
+        <field name="name">LC Letter Management</field>
+        <field name="model">lc.letter.management</field>
+        <field eval="1" name="priority"/>
+        <field name="arch" type="xml">
+            <search string="Certificate Management">
+                <field name="ref_no"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <field name="date"/>
+                <field name="state"/>
+                <!-- <field name="tag_ids" string="Tag" filter_domain="[('tag_ids', 'ilike', self)]"/> -->
+            </search>
+        </field>
+    </record>
+    
+    <record id="view_lc_letter_management_form" model="ir.ui.view">
+        <field name="name">LC Letter Management</field>
+        <field name="model">lc.letter.management</field>
+        <field name="arch" type="xml">
+            <form string="HR Letter">
+                <header>
+                    <button class="oe_highlight" invisible="state == 'done'" name="action_done" string="Done" type="object"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="partner_id" required="1"/>
+                            <field name="user_id" required="1"/>
+                            <!-- <field name="tag_ids" widget="many2many_tags"/> -->
+                            <field name="company_id"/>
+                            <field invisible="1" name="state" widget="statusbar"/>
+                        </group>
+                        <group>
+                            <field name="ref_no" required="1"/>
+                            <field name="date" required="1"/>
+                            <field name="template_id"/>
+                            <field invisible="1" name="print_header_in_report"/>
+                            <field invisible="1" name="exclude_header_footer"/>
+                            <field name="certificate_content" nolabel="1" placeholder="Certificate Content"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    
+    <record id="action_lc_temaplate_management" model="ir.actions.act_window">
+        <field name="name">LC Letter</field>
+        <field name="res_model">lc.letter.management</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_lc_letter_management_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Click to add a Certificate.
+            </p>
+        </field>
+    </record>
+    
+    <!--Certificate Template-->
+    <record id="view_lc_template_list" model="ir.ui.view">
+        <field name="name">LC Template</field>
+        <field name="model">lc.template</field>
+        <field name="arch" type="xml">
+            <list string="LC Template">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+    
+    <record id="view_lc_template_search" model="ir.ui.view">
+        <field name="name">LC Template</field>
+        <field name="model">lc.template</field>
+        <field eval="1" name="priority"/>
+        <field name="arch" type="xml">
+            <search string="LC Template">
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+    
+    <record id="view_lc_certificate_template_form" model="ir.ui.view">
+        <field name="name">LC Template</field>
+        <field name="model">lc.template</field>
+        <field name="arch" type="xml">
+            <form string="LC Template">
+                <sheet>
+                    <group>
+                        <field name="name" required="1"/>
+                    </group>
+                    <group>
+                        <field name="certificate_content" placeholder="Content"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    
+    <record id="action_lc_template_view" model="ir.actions.act_window">
+        <field name="name">LC Template</field>
+        <field name="res_model">lc.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_lc_template_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Click to add LC Template.
+            </p>
+        </field>
+    </record>
+</odoo>
